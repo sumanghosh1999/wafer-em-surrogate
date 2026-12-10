@@ -3,6 +3,9 @@
 **Physics-informed deep learning for predicting die-level interconnect electromigration (EM) risk from wafer defect signatures.**
 *ECE 8803 · AI for Semiconductors, course project.*
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumanghosh1999/wafer-em-surrogate/blob/main/AI4Semiconductor_Project.ipynb)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A die can pass every Day-0 electrical test while sitting in a neighbourhood of failing dies: a *good die in a bad neighbourhood*. If the process drift that killed its neighbours also thinned its barrier, starved its via fill or damaged its cap interface, it carries a hidden EM risk that only shows up in the field.
 
 This project turns the failure signature around each passing die into a physical process excursion, simulates the resulting interconnect, and solves its 10-year EM stress evolution. It then trains surrogate models that predict the same risk in well under a millisecond.
@@ -19,6 +22,7 @@ WM-811K wafer maps → lookup matrix (signature × local severity → process pa
 | Passing dies labelled with physics | 611,925 (from 50,994 wafers, 10,728 lots) |
 | High-risk dies (risk > 0.5) that pass a ±10 % Day-0 resistance test | 92.1 % (67,526 of 73,346) |
 | CNN–LSTM fusion surrogate: risk R² / AUROC | 1.0000 / 1.0000 |
+| Fusion without the solver's stress channel (control): risk R² / AUROC | 0.9966 / 0.9998 |
 | Wafer-map-only CNN: risk R² / AUROC | 0.9189 / 0.9902 |
 | DeepONet stress-field error (training grid / dense unseen grid) | 2.86 % / 2.78 % |
 | 10-year survival of passing dies, good / bad neighbourhood | 0.974 / 0.625 |
@@ -31,7 +35,7 @@ The repository mirrors the project folder `AI4Semi_Project/` that the notebook e
 ```
 AI4Semi_Project/
 ├── AI4Semiconductor_Project.ipynb   the project notebook, with the outputs of the last full run
-├── README.md, requirements.txt, .gitignore
+├── README.md, LICENSE, requirements.txt, .gitignore
 ├── scripts/
 │   └── generate_physics_data.py     regenerates the cached physics data (notebook Appendix A)
 ├── demo/                            interactive Gradio demo (notebook Appendix B)
@@ -75,7 +79,7 @@ The notebook is written for Google Colab with Google Drive. All of its paths are
 PROJ = "/content/drive/MyDrive/AI4Semi_Project"
 ```
 
-1. Copy the contents of this repository to `My Drive/AI4Semi_Project/`, keeping the folder structure above.
+1. Copy the contents of this repository to `My Drive/AI4Semi_Project/`, keeping the folder structure above (for example, *Code → Download ZIP*, or clone it).
 2. Open `AI4Semiconductor_Project.ipynb` in Colab. You can use *File → Upload notebook*, open it from GitHub, or keep it anywhere in Drive.
 
 To use another folder, change `PROJ` in cell 0.1. For the demo, also pass `--proj` to the scripts.
@@ -137,7 +141,7 @@ Changing the runtime type clears Python's memory. After switching to the GPU, ru
   python demo/app.py --share          # or without --share for http://localhost:7860
   ```
 
-The demo has seven tabs. It shows wafers, one die's full physics chain recomputed live next to six surrogates, what-if studies including a live ViennaPS + FEM + Korhonen run, wafer screening, and the saved results. See `demo/README.md` and `demo/presenter_guide.md`.
+The demo has seven tabs. It shows wafers, one die's full physics chain recomputed live next to six surrogates, what-if studies including a live ViennaPS + FEM + Korhonen run, wafer screening, and the saved results. See [`demo/README.md`](demo/README.md) and [`demo/presenter_guide.md`](demo/presenter_guide.md).
 
 ## Software
 
@@ -147,6 +151,14 @@ Tested with:
 - ViennaPS 4.7.0, scikit-fem 12.0.2, Gradio 6.31.0.
 
 On Colab, only ViennaPS, scikit-fem and Gradio are missing, and the notebook installs them. For a local setup, see `requirements.txt`.
+
+## Acknowledgements
+
+I thank Dr. Asif Khan, instructor of ECE 8803 AI for Semiconductors, for the course in which this project was carried out, and my PhD advisor, Dr. Linda Milor, for her guidance. My earlier, foundational work on electromigration modelling with the Korhonen equation, on which the physics here builds, was developed in a separate project funded by the Semiconductor Research Corporation (SRC); I gratefully acknowledge that support.
+
+## License
+
+Released under the MIT License; see [LICENSE](LICENSE).
 
 ## References
 
