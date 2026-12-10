@@ -1,0 +1,12 @@
+# Large data, not in the repository (see README, Setup)
+archive.zip
+LSWMD.pkl
+cache/labels_full.pkl
+cache/part1_outputs.pkl
+cache/sims_full/
+results/checkpoints/
+
+# Python and Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
