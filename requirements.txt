@@ -1,0 +1,14 @@
+# Tested on Google Colab with Python 3.13 (versions in the comments).
+# On Colab only ViennaPS, scikit-fem and gradio are missing; the notebook installs them.
+numpy>=2.0          # 2.4.6
+scipy>=1.13         # 1.16.3
+pandas>=2.2         # 2.2.3
+matplotlib>=3.8     # 3.10.0
+torch>=2.4          # 2.14.1
+scikit-learn>=1.5   # 1.6.1
+joblib>=1.4         # 1.6.0
+psutil>=5.9         # 5.9.5
+Pillow>=10          # 11.3.0
+ViennaPS==4.7.0     # topography engine (Section 3.1, demo live simulation)
+scikit-fem>=12      # 12.0.2, field solver (Section 3.2)
+gradio>=6.0         # 6.31.0, interactive demo (Appendix B)
