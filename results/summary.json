@@ -1,0 +1,400 @@
+{
+ "cfg": {
+  "seed": 0,
+  "n_per_defect": null,
+  "dies_per_wafer": 12,
+  "rho_full": 0.5,
+  "sev_levels": 17,
+  "grid_nm": 0.5,
+  "rays": 1000,
+  "map_px": 64,
+  "seq_len": 64,
+  "val_frac": 0.15,
+  "test_frac": 0.15,
+  "batch": 512,
+  "width": 128
+ },
+ "device": "NVIDIA L4",
+ "wm811k": {
+  "total": 811457,
+  "labelled": 172950,
+  "counts": {
+   "none": 147431,
+   "Edge-Ring": 9680,
+   "Edge-Loc": 5189,
+   "Center": 4294,
+   "Loc": 3593,
+   "Scratch": 1193,
+   "Random": 866,
+   "Donut": 555,
+   "Near-full": 149
+  }
+ },
+ "data": {
+  "wafers": 50994,
+  "dies": 611925,
+  "clean": 25497,
+  "compromised": 25497,
+  "split": {
+   "train": 428325,
+   "val": 91800,
+   "test": 91800
+  }
+ },
+ "simulations": 145,
+ "sim_seconds_each": 220.57169367752823,
+ "results": {
+  "risk MAE": {
+   "CNN-LSTM fusion (map+seq)": 0.00014430367774218643,
+   "CNN only (wafer map)": 0.027750814350942097,
+   "LSTM only (sequence)": 0.0012100285462205713,
+   "DeepONet (map+seq)": 0.0117953092547444,
+   "baseline: predict train mean": 0.17708434148165672
+  },
+  "risk RMSE": {
+   "CNN-LSTM fusion (map+seq)": 0.00028418722058604957,
+   "CNN only (wafer map)": 0.07032001269651074,
+   "LSTM only (sequence)": 0.0027535490185903,
+   "DeepONet (map+seq)": 0.02423819560113636,
+   "baseline: predict train mean": 0.24698144842611697
+  },
+  "risk R2": {
+   "CNN-LSTM fusion (map+seq)": 0.9999986759946446,
+   "CNN only (wafer map)": 0.9189340393428814,
+   "LSTM only (sequence)": 0.9998757013885867,
+   "DeepONet (map+seq)": 0.9903687817492995,
+   "baseline: predict train mean": -2.145821560040062e-05
+  },
+  "AUROC (risk>0.5)": {
+   "CNN-LSTM fusion (map+seq)": 0.9999999602014418,
+   "CNN only (wafer map)": 0.9901993463612162,
+   "LSTM only (sequence)": 0.999988179828225,
+   "DeepONet (map+seq)": 0.9998812490621469,
+   "baseline: predict train mean": 0.5
+  },
+  "accuracy (risk>0.5)": {
+   "CNN-LSTM fusion (map+seq)": 0.999880174291939,
+   "CNN only (wafer map)": 0.974760348583878,
+   "LSTM only (sequence)": 0.9984640522875817,
+   "DeepONet (map+seq)": 0.9879956427015251,
+   "baseline: predict train mean": 0.8816339869281046
+  },
+  "log10 TTF MAE [dec]": {
+   "CNN-LSTM fusion (map+seq)": 0.0002940408124801157,
+   "CNN only (wafer map)": 0.031056955959625834,
+   "LSTM only (sequence)": 0.0014247561604732982,
+   "DeepONet (map+seq)": 0.012318969805799112,
+   "baseline: predict train mean": 0.16567987257943304
+  }
+ },
+ "speed": {
+  "single-die latency [ms]": {
+   "CNN-LSTM fusion (map+seq)": 1.3706513099998574,
+   "CNN only (wafer map)": 0.997627399999601,
+   "LSTM only (sequence)": 0.5072763399994074,
+   "DeepONet (map+seq)": 1.7710746700004165
+  },
+  "batched, per die [ms]": {
+   "CNN-LSTM fusion (map+seq)": 0.02097097248535129,
+   "CNN only (wafer map)": 0.01955034205322337,
+   "LSTM only (sequence)": 0.0014928515136722331,
+   "DeepONet (map+seq)": 0.021062719750977732
+  }
+ },
+ "operator_error": {
+  "train_grid": 0.028562255203723907,
+  "dense_grid": 0.027776453644037247
+ },
+ "gdbn": {
+  "dies": {
+   "good neighbourhood (s < 0.1)": 17384.0,
+   "intermediate (0.1 <= s < 0.4)": 46735.0,
+   "bad neighbourhood (s >= 0.4)": 27681.0
+  },
+  "10-yr survival, physics": {
+   "good neighbourhood (s < 0.1)": 0.9737868712356837,
+   "intermediate (0.1 <= s < 0.4)": 0.9245873373213519,
+   "bad neighbourhood (s >= 0.4)": 0.624531422842773
+  },
+  "fusion surrogate": {
+   "good neighbourhood (s < 0.1)": 0.9737688899040222,
+   "intermediate (0.1 <= s < 0.4)": 0.9246018528938293,
+   "bad neighbourhood (s >= 0.4)": 0.6245272159576416
+  },
+  "wafer-map-only surrogate": {
+   "good neighbourhood (s < 0.1)": 0.9723963737487793,
+   "intermediate (0.1 <= s < 0.4)": 0.9226574897766113,
+   "bad neighbourhood (s >= 0.4)": 0.6257487535476685
+  },
+  "DeepONet": {
+   "good neighbourhood (s < 0.1)": 0.9725220191632842,
+   "intermediate (0.1 <= s < 0.4)": 0.9167307601345972,
+   "bad neighbourhood (s >= 0.4)": 0.600276374868155
+  }
+ },
+ "visibility_gap": {
+  "high_risk_dies": 73346,
+  "pass_day0": 67526
+ },
+ "studies": {
+  "without_stress_channel": {
+   "CNN-LSTM fusion (map + J,T)": {
+    "risk MAE": 0.004605624534446776,
+    "risk R2": 0.9966197730242029,
+    "AUROC (risk>0.5)": 0.9998129092522692,
+    "log10 TTF MAE [dec]": 0.005825495892986949
+   },
+   "LSTM only (J,T)": {
+    "risk MAE": 0.020136788642228703,
+    "risk R2": 0.9683700655609663,
+    "AUROC (risk>0.5)": 0.9994371471854976,
+    "log10 TTF MAE [dec]": 0.026736399919581894
+   },
+   "CNN-LSTM fusion (map+seq) [Section 7]": {
+    "risk MAE": 0.00014430367774218643,
+    "risk R2": 0.9999986759946446,
+    "AUROC (risk>0.5)": 0.9999999602014418,
+    "log10 TTF MAE [dec]": 0.0002940408124801157
+   },
+   "LSTM only (sequence) [Section 7]": {
+    "risk MAE": 0.0012100285462205713,
+    "risk R2": 0.9998757013885867,
+    "AUROC (risk>0.5)": 0.999988179828225,
+    "log10 TTF MAE [dec]": 0.0014247561604732982
+   },
+   "CNN only (wafer map) [Section 7]": {
+    "risk MAE": 0.027750814350942097,
+    "risk R2": 0.9189340393428814,
+    "AUROC (risk>0.5)": 0.9901993463612162,
+    "log10 TTF MAE [dec]": 0.031056955959625834
+   }
+  },
+  "lot_split": {
+   "models": {
+    "CNN only (wafer map), lot split": {
+     "risk MAE": 0.028095913302351585,
+     "risk R2": 0.9177774666083941,
+     "AUROC (risk>0.5)": 0.9891745578141731,
+     "log10 TTF MAE [dec]": 0.030530231090918653
+    },
+    "CNN-LSTM fusion (map + J,T), lot split": {
+     "risk MAE": 0.004825516614089617,
+     "risk R2": 0.9965438766503277,
+     "AUROC (risk>0.5)": 0.9998062316808011,
+     "log10 TTF MAE [dec]": 0.00613229995699509
+    },
+    "CNN only (wafer map), wafer split [Section 7]": {
+     "risk MAE": 0.027750814350942097,
+     "risk R2": 0.9189340393428814,
+     "AUROC (risk>0.5)": 0.9901993463612162,
+     "log10 TTF MAE [dec]": 0.031056955959625834
+    },
+    "CNN-LSTM fusion (map + J,T), wafer split [Section 9.1]": {
+     "risk MAE": 0.004605624534446776,
+     "risk R2": 0.9966197730242029,
+     "AUROC (risk>0.5)": 0.9998129092522692,
+     "log10 TTF MAE [dec]": 0.005825495892986949
+    }
+   },
+   "n_lots": 10728,
+   "wafer_split_test_wafers_sharing_a_train_lot": 0.9277124183006535
+  },
+  "sensitivity": {
+   "nominal": {
+    "mean risk": 0.15664971821742696,
+    "share risk > 0.5": 0.1183,
+    "10-yr survival, good nbhd": 0.9737743354483249,
+    "10-yr survival, bad nbhd": 0.6241120061078897,
+    "map-only R2 vs these labels": 0.9200809807049599,
+    "map-only AUROC vs these labels": 0.9911035279096106
+   },
+   "cap-interface damage x0 (dEa_cap = 0)": {
+    "mean risk": 0.1262355194287511,
+    "share risk > 0.5": 0.0852,
+    "10-yr survival, good nbhd": 0.975641011720514,
+    "10-yr survival, bad nbhd": 0.6921135365025787,
+    "map-only R2 vs these labels": 0.7857937057154445,
+    "map-only AUROC vs these labels": 0.9895960994065253
+   },
+   "cap-interface damage x2": {
+    "mean risk": 0.18161543618174522,
+    "share risk > 0.5": 0.14005,
+    "10-yr survival, good nbhd": 0.9713655070649624,
+    "10-yr survival, bad nbhd": 0.5806723219315466,
+    "map-only R2 vs these labels": 0.8653050883413985,
+    "map-only AUROC vs these labels": 0.9844390378383341
+   },
+   "severity calibration rho_full = 0.35": {
+    "mean risk": 0.2180970198381145,
+    "share risk > 0.5": 0.18995,
+    "10-yr survival, good nbhd": 0.9686110229094087,
+    "10-yr survival, bad nbhd": 0.5022598146573722,
+    "map-only R2 vs these labels": 0.7961834112797193,
+    "map-only AUROC vs these labels": 0.9865807112963091
+   },
+   "severity calibration rho_full = 0.65": {
+    "mean risk": 0.11532193012741748,
+    "share risk > 0.5": 0.0713,
+    "10-yr survival, good nbhd": 0.9760392147992885,
+    "10-yr survival, bad nbhd": 0.7264671516403004,
+    "map-only R2 vs these labels": 0.7226543117820976,
+    "map-only AUROC vs these labels": 0.9903877156549495
+   },
+   "risk-score spread s_ln = 0.3": {
+    "mean risk": 0.12546761604595735,
+    "share risk > 0.5": 0.1183,
+    "10-yr survival, good nbhd": 0.9991868706268814,
+    "10-yr survival, bad nbhd": 0.6392021791856073,
+    "map-only R2 vs these labels": 0.8744923746973897,
+    "map-only AUROC vs these labels": 0.9911035279096106
+   },
+   "risk-score spread s_ln = 0.8": {
+    "mean risk": 0.22725647602408694,
+    "share risk > 0.5": 0.1183,
+    "10-yr survival, good nbhd": 0.8888401969670889,
+    "10-yr survival, bad nbhd": 0.5931785186708819,
+    "map-only R2 vs these labels": 0.718192645473537,
+    "map-only AUROC vs these labels": 0.9911035279096106
+   }
+  },
+  "per_die_variation": {
+   "settings": {
+    "strong": {
+     "dEa_sd": 0.02,
+     "crit_sd": 0.15,
+     "frac": 0.3,
+     "seed": 11
+    },
+    "mild": {
+     "dEa_sd": 0.005,
+     "crit_sd": 0.05,
+     "frac": 0.3,
+     "seed": 11
+    }
+   },
+   "models": {
+    "strong scatter: CNN only (wafer map)": {
+     "risk MAE": 0.18927404900519731,
+     "risk R2": 0.3381668498418934,
+     "AUROC (risk>0.5)": 0.7851522581717726,
+     "log10 TTF MAE [dec]": 0.24484827655901384
+    },
+    "strong scatter: CNN-LSTM fusion (map + J,T)": {
+     "risk MAE": 0.19090358332853263,
+     "risk R2": 0.3639034492541934,
+     "AUROC (risk>0.5)": 0.795403535751815,
+     "log10 TTF MAE [dec]": 0.2411161344470298
+    },
+    "strong scatter: reference (noise-free physics label as the prediction)": {
+     "risk MAE": 0.16197281353960288,
+     "risk R2": 0.2867878137065122,
+     "AUROC (risk>0.5)": 0.8039882701850568,
+     "log10 TTF MAE [dec]": 0.23553749870350799
+    },
+    "mild scatter: CNN only (wafer map)": {
+     "risk MAE": 0.054688817760459495,
+     "risk R2": 0.8422140110051782,
+     "AUROC (risk>0.5)": 0.9808985433742389,
+     "log10 TTF MAE [dec]": 0.07696545528054999
+    },
+    "mild scatter: CNN-LSTM fusion (map + J,T)": {
+     "risk MAE": 0.04695187792926678,
+     "risk R2": 0.913214542112154,
+     "AUROC (risk>0.5)": 0.9926151971053931,
+     "log10 TTF MAE [dec]": 0.06855100135013459
+    },
+    "mild scatter: reference (noise-free physics label as the prediction)": {
+     "risk MAE": 0.040182132220597695,
+     "risk R2": 0.9321136796736652,
+     "AUROC (risk>0.5)": 0.9948110926150335,
+     "log10 TTF MAE [dec]": 0.06322616836236761
+    }
+   },
+   "survival": {
+    "good nbhd, no variation": 0.973556759270156,
+    "bad nbhd, no variation": 0.6219981010492965,
+    "good nbhd, strong variation": 0.8807649952276959,
+    "bad nbhd, strong variation": 0.5883072708974788,
+    "good nbhd, mild variation": 0.9661480693612048,
+    "bad nbhd, mild variation": 0.6188899902523253
+   }
+  },
+  "single_die_latency_ms": {
+   "CNN only (wafer map)": {
+    "CPU eager, 1 thread(s) [ms]": 3.168178734999856,
+    "CPU TorchScript, 1 thread(s) [ms]": 2.3580962849996467,
+    "CPU eager, 4 thread(s) [ms]": 1.647154359999945,
+    "CPU TorchScript, 4 thread(s) [ms]": 1.3204907450000292,
+    "GPU eager [ms]": 1.0418109649998541,
+    "GPU CUDA graph [ms]": 0.12351593999994748,
+    "CUDA graph vs eager, max output difference": 0.0
+   },
+   "CNN-LSTM fusion (map + J,T)": {
+    "CPU eager, 1 thread(s) [ms]": 3.968791154999849,
+    "CPU TorchScript, 1 thread(s) [ms]": 2.9575887449999527,
+    "CPU eager, 4 thread(s) [ms]": 2.5400366249999706,
+    "CPU TorchScript, 4 thread(s) [ms]": 2.059779954999499,
+    "GPU eager [ms]": 1.4066911849999997,
+    "GPU CUDA graph [ms]": 0.1997390799999721,
+    "CUDA graph vs eager, max output difference": 0.0
+   },
+   "CNN-LSTM fusion (map+seq)": {
+    "CPU eager, 1 thread(s) [ms]": 3.8838605150004923,
+    "CPU TorchScript, 1 thread(s) [ms]": 2.897568624999849,
+    "CPU eager, 4 thread(s) [ms]": 2.508481154999913,
+    "CPU TorchScript, 4 thread(s) [ms]": 2.0558743099996946,
+    "GPU eager [ms]": 1.4253009999998767,
+    "GPU CUDA graph [ms]": 0.19995508000022255,
+    "CUDA graph vs eager, max output difference": 0.0
+   }
+  }
+ },
+ "headline": {
+  "physics: dies with EM risk > 0.5 [%]": "12.0",
+  "physics: 10-yr survival, good / bad neighbourhood": "0.974 / 0.625",
+  "physics: high-risk dies that pass Day-0 [%]": "92.1",
+  "fusion (map+seq): risk R2 / AUROC": "1.0000 / 1.0000",
+  "DeepONet: risk R2 / AUROC": "0.9904 / 0.9999",
+  "DeepONet: field error, training grid / dense grid [%]": "2.86 / 2.78",
+  "wafer map only: risk R2 / AUROC": "0.9189 / 0.9902",
+  "fusion (map + J,T), no stress channel: risk R2": "0.9966",
+  "lot split: wafer map only / fusion (map + J,T) risk R2": "0.9178 / 0.9965",
+  "mild per-die variation: map / fusion / reference risk R2": "0.842 / 0.913 / 0.932",
+  "single-die latency, CUDA graph: map only / fusion [ms]": "0.124 / 0.200",
+  "batched inference, fusion [ms per die]": "0.0210"
+ },
+ "timing": {
+  "part1": {
+   "1_load_wm811k": 57.62,
+   "1_balanced_subset": 1.54,
+   "2_die_sampling": 82.68,
+   "3a_topography_single_run": 70.82,
+   "3b_fem_single_run": 16.07,
+   "3_simulation_library": 1.07,
+   "4_load_labels": 57.19,
+   "4_5_sensitivity_labels": 115.72,
+   "4_5_variation_labels": 496.38
+  },
+  "part2": {
+   "5_restore": 114.2,
+   "6_train_CNN-LSTM fusion (map+seq)": 471.0,
+   "6_train_CNN only (wafer map)": 67.89,
+   "6_train_LSTM only (sequence)": 21.2,
+   "6_train_DeepONet (map+seq)": 364.13,
+   "6_training_total": 11.5,
+   "8_gdbn_wafer_maps": 1.53,
+   "6_train_CNN-LSTM fusion (map + J,T)": 437.73,
+   "6_train_LSTM only (J,T)": 16.14,
+   "9_1_without_stress_channel": 6.65,
+   "6_train_CNN only (wafer map) lot split": 139.99,
+   "6_train_CNN-LSTM fusion (map + J,T) lot split": 430.39,
+   "9_2_lot_split": 7.18,
+   "6_train_CNN only (wafer map) per-die variation": 108.83,
+   "6_train_CNN-LSTM fusion (map + J,T) per-die variation": 116.31,
+   "9_4_variation_strong": 4.21,
+   "6_train_CNN only (wafer map) mild per-die variation": 166.44,
+   "6_train_CNN-LSTM fusion (map + J,T) mild per-die variation": 134.01,
+   "9_4_variation_mild": 3.95
+  }
+ }
+}
