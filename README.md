@@ -152,6 +152,8 @@ Tested with:
 
 On Colab, only ViennaPS, scikit-fem and Gradio are missing, and the notebook installs them. For a local setup, see `requirements.txt`.
 
+AI Usage Statement: Several parts of this project actively used AI assistance.
+
 ## Acknowledgements
 
 I thank Dr. Asif Khan, instructor of ECE 8803 AI for Semiconductors, for the course in which this project was carried out, and my PhD advisor, Dr. Linda Milor, for her guidance. My earlier, foundational work on electromigration modelling with Korhonen PDEs, on which the physics here builds, was developed in a separate project (GRC Task) funded by the Semiconductor Research Corporation (SRC); I gratefully acknowledge that support.
