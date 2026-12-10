@@ -6,6 +6,8 @@
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumanghosh1999/wafer-em-surrogate/blob/main/AI4Semiconductor_Project.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+**Read the [final report](docs/SumanGhosh_Final_Report.pdf)** and the slides: [5-minute presentation](docs/SumanGhosh_Presentation_5min.pdf) · [15-minute presentation](docs/SumanGhosh_ExtendedPresentation_15min.pdf). Editable versions (`.docx`, `.pptx`) are in [`docs/`](docs/).
+
 A die can pass every Day-0 electrical test while sitting in a neighbourhood of failing dies: a *good die in a bad neighbourhood*. If the process drift that killed its neighbours also thinned its barrier, starved its via fill or damaged its cap interface, it carries a hidden EM risk that only shows up in the field.
 
 This project turns the failure signature around each passing die into a physical process excursion, simulates the resulting interconnect, and solves its 10-year EM stress evolution. It then trains surrogate models that predict the same risk in well under a millisecond.
@@ -36,6 +38,10 @@ The repository mirrors the project folder `AI4Semi_Project/` that the notebook e
 AI4Semi_Project/
 ├── AI4Semiconductor_Project.ipynb   the project notebook, with the outputs of the last full run
 ├── README.md, LICENSE, requirements.txt, .gitignore
+├── docs/                            course documents: final report and slides
+│   ├── SumanGhosh_Final_Report (.pdf, .docx)                 final report (3 pages + references)
+│   ├── SumanGhosh_Presentation_5min (.pdf, .pptx)            5-minute presentation (13 slides)
+│   └── SumanGhosh_ExtendedPresentation_15min (.pdf, .pptx)   15-minute presentation (28 slides)
 ├── scripts/
 │   └── generate_physics_data.py     regenerates the cached physics data (notebook Appendix A)
 ├── demo/                            interactive Gradio demo (notebook Appendix B)
